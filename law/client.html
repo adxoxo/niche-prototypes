@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice Desk | Client view</title>
+<link rel="stylesheet" href="demo.css">
+<script defer src="core.js"></script>
+<script defer src="client.js"></script>
+</head>
+<body>
+<header>
+  <div><strong>Practice Desk</strong><small>INTAKE TO RETAINER</small></div>
+  <nav aria-label="Main"><a href="./">Intake desk</a><a href="client.html" aria-current="page">Client view</a><a href="./#workspace">Workspace details</a></nav>
+</header>
+<main>
+  <p class="eyebrow">Client view · simulation · fictional</p>
+  <h1>What the person sees on their phone.</h1>
+  <p class="muted">The form stands in for the firm's own website. The email, e-sign and payment steps are simulated. A person at the firm checks everything in between.</p>
+  <div class="client-steps" role="group" aria-label="Client steps">
+    <button type="button" data-view="form" aria-pressed="true">1. Write in</button>
+    <button type="button" data-view="reply" aria-pressed="false">2. Reply</button>
+    <button type="button" data-view="letter" aria-pressed="false">3. Sign and pay</button>
+  </div>
+  <div class="phone">
+    <div class="phone-bar"><span id="clock"></span><span id="where">firm.example/contact</span></div>
+
+    <div class="screen" data-screen="form">
+      <div class="firm">Example Firm</div>
+      <div class="disclose"><b>Simulation.</b> On a real site, an AI assistant organises your facts for the firm's staff. It is not a lawyer and gives no legal advice. Use fictional details only. Text you change here stays in this browser and is never sent to an AI model.</div>
+      <div><label for="sample">Sample inquiry</label><select id="sample"></select></div>
+      <form id="client-form">
+        <div class="field"><label for="c-contact">Your name</label><input id="c-contact" maxlength="100" autocomplete="off" required></div>
+        <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" maxlength="120" autocomplete="off"></div>
+        <div class="field"><label for="c-statement">How can we help?</label><textarea id="c-statement" maxlength="4000" required></textarea></div>
+        <input type="hidden" id="c-jurisdiction"><input type="hidden" id="c-dates"><input type="hidden" id="c-desired">
+        <p class="muted small" id="text-kind" aria-live="polite"></p>
+        <button type="submit">Send to Example Firm</button>
+      </form>
+    </div>
+
+    <div class="screen" data-screen="reply" hidden>
+      <div class="mail" id="mail"></div>
+      <span class="mock">Simulated email</span>
+      <a href="./" class="small">Open the intake desk to see the draft brief</a>
+    </div>
+
+    <div class="screen" data-screen="letter" hidden>
+      <div class="firm">Example Firm · Engagement letter</div>
+      <div id="letter-body"></div>
+      <span class="mock">E-sign and payment page are simulated</span>
+    </div>
+  </div>
+</main>
+<footer>Practice Desk · fictional sample data · nothing here sends email, signs, or moves money.</footer>
+</body>
+</html>

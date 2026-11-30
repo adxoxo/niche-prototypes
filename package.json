@@ -1,0 +1,44 @@
+{
+  "name": "aquryu-niche-prototypes",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build:clinic": "vite build --config clinic/vite.config.ts",
+    "build:realest": "vite build --config realest/vite.config.ts",
+    "check": "tsc --project tsconfig.json",
+    "preview": "node scripts/preview.mjs",
+    "test:browser": "node scripts/check-browser.cjs"
+  },
+  "dependencies": {
+    "papaparse": "^5.7.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "recharts": "3.9.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@testing-library/jest-dom": "^6.10.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.19.2",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.14.0",
+    "jsdom": "^27.4.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.72.1",
+    "vite": "^8.3.6",
+    "vitest": "^5.1.0",
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/vite": "^4.0.0"
+  }
+}

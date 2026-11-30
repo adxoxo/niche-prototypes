@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice Desk | Intake to retainer</title>
+<link rel="stylesheet" href="demo.css">
+<script defer src="contacts.js"></script>
+<script defer src="core.js"></script>
+<script defer src="law.js"></script>
+</head>
+<body>
+<header>
+  <div><strong>Practice Desk</strong><small>INTAKE TO RETAINER</small></div>
+  <nav aria-label="Main"><a href="./" aria-current="page">Intake desk</a><a href="client.html">Client view</a><a href="#workspace">Workspace details</a></nav>
+</header>
+<main>
+  <div class="top">
+    <div>
+      <p class="eyebrow">Intake desk · Example Firm (fictional)</p>
+      <h1>Every inquiry answered. A person approves every word.</h1>
+      <p class="muted">Web form inquiries get an instant reply and an AI draft brief. Staff check it, then send the firm's own engagement letter and payment link.</p>
+    </div>
+    <div class="kpi" id="kpi" aria-live="polite"></div>
+  </div>
+
+  <div class="pipeline" id="pipeline" aria-label="Lead pipeline"></div>
+
+  <section class="panel empty" id="empty" hidden>
+    <h2>No new inquiries.</h2>
+    <p class="muted">New web form inquiries appear here within a minute, with a draft brief. The person who wrote in has already had an acknowledgement.</p>
+    <button type="button" id="load-sample" class="secondary">Load the sample workspace</button>
+  </section>
+
+  <div class="desk" id="desk">
+    <div class="side">
+      <section class="panel inbox" aria-labelledby="inbox-h">
+        <h2 id="inbox-h">Inquiries <span class="muted" id="inbox-count"></span></h2>
+        <ul id="inbox"></ul>
+      </section>
+      <details class="panel add">
+        <summary>Add a phone or email inquiry</summary>
+        <div class="actions" style="margin-top:4px">
+          <button type="button" class="secondary" data-sample="probate">Probate sample</button>
+          <button type="button" class="secondary" data-sample="tenant">Tenant</button>
+          <button type="button" class="secondary" data-sample="employment">Employment</button>
+          <button type="button" class="secondary" data-sample="unclear">Unclear</button>
+        </div>
+        <p class="muted small">Sample inquiries get an AI draft. Your own text stays in this browser and uses the local rules only, with no AI call.</p>
+        <form id="add-form">
+          <div class="field"><label for="f-contact">Contact name <small>Fictional details only.</small></label><input id="f-contact" maxlength="100" autocomplete="off" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" maxlength="120" autocomplete="off"></div>
+          <div class="field"><label for="f-jurisdiction">Location, as reported</label><input id="f-jurisdiction" maxlength="150" autocomplete="off"></div>
+          <div class="field"><label for="f-statement">What the person said <small>Required. Up to 4,000 characters.</small></label><textarea id="f-statement" maxlength="4000" required></textarea></div>
+          <div class="field"><label for="f-dates">Reported dates</label><input id="f-dates" maxlength="300" autocomplete="off"></div>
+          <div class="field"><label for="f-desired">Requested outcome</label><input id="f-desired" maxlength="300" autocomplete="off"></div>
+          <button type="submit">Add and draft the brief</button>
+        </form>
+      </details>
+    </div>
+    <div class="review" id="review" aria-live="polite"></div>
+  </div>
+
+  <section class="panel" id="workspace">
+    <details>
+      <summary>Workspace details</summary>
+      <p>This public prototype uses fictional people and cases. Inquiries, reviews and letters stay in this browser on this device.</p>
+      <p>For the fixed sample inquiries, draft briefs come from Claude Haiku through this site's server, with fixed rules: reported facts only, each tied to the person's own words, no legal advice, no deadline calculation. The server looks up the sample text itself and caches the result. Text you type yourself never leaves this browser: it uses the local keyword rules only. Staff review every brief, and a lawyer clears every conflict match, before anything is sent.</p>
+      <p>The acknowledgement email, Clio, the e-sign service and the payment page are simulated. Nothing connects to them, and no money moves. Below is the data a real build would send for the selected inquiry (illustrative, not the exact Clio API).</p>
+      <pre id="sync-preview"></pre>
+      <div class="actions"><button type="button" class="secondary" id="reset">Restore the sample workspace</button><button type="button" class="secondary" id="clear-all">Clear all inquiries</button></div>
+      <p id="storage-status" role="status">Saved in this browser.</p>
+    </details>
+  </section>
+</main>
+<footer>Practice Desk · fictional sample data · AI drafts are reviewed by staff before anything is sent.</footer>
+</body>
+</html>

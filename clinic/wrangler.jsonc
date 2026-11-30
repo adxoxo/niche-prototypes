@@ -1,0 +1,24 @@
+{
+  "$schema": "../../bloom/node_modules/wrangler/config-schema.json",
+  "name": "aquryu-clinic-prototype",
+  "account_id": "17d5bc145fe11735e9f635dee3533a0d",
+  "compatibility_date": "2026-11-13",
+  "workers_dev": false,
+  "preview_urls": false,
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "routes": [
+    {
+      "pattern": "clinic.aquryu.space",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

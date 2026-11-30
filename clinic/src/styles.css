@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@font-face{font-family:Lato;font-style:normal;font-weight:400;font-display:swap;src:url('./assets/lato-400.ttf') format('truetype')}
+@font-face{font-family:Lato;font-style:normal;font-weight:700;font-display:swap;src:url('./assets/lato-700.ttf') format('truetype')}
+
+/*
+ * Theme. Tailwind v4 is CSS-first, so the tokens live here.
+ * One fixed light palette: mint and violet accents on a near-white background.
+ * --color-brand-red-text is the red for small text on white (4.5:1 and more).
+ * --color-brand-red stays for borders and large text.
+ */
+:root {
+  --background: #f9f9f9;
+  --foreground: #1f2937;
+
+  --color-brand-mint: #c0e0cd;
+  --color-brand-mint-accent: #8abaaa;
+  --color-brand-mint-light: #d1f3e8;
+  --color-brand-violet: #907ea6;
+  --color-brand-violet-accent: #85739a;
+  --color-brand-violet-light: #cec7d7;
+  --color-brand-teal: #32d296;
+  --color-brand-blue: #1e87f0;
+  --color-brand-red: #f0506e;
+  --color-brand-red-text: #c0263f;
+  --color-brand-orange: #faa05a;
+  --color-brand-bg: #f9f9f9;
+  --color-brand-muted: #666666;
+  --color-brand-border: #e5e5e5;
+  --color-brand-ink: #1f2937;
+
+  --font-lato: 'Lato', Arial, sans-serif;
+  --motion-duration-fast: 150ms;
+  --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-lato), Georgia, serif;
+
+  --color-brand-mint: var(--color-brand-mint);
+  --color-brand-mint-accent: var(--color-brand-mint-accent);
+  --color-brand-mint-light: var(--color-brand-mint-light);
+  --color-brand-violet: var(--color-brand-violet);
+  --color-brand-violet-accent: var(--color-brand-violet-accent);
+  --color-brand-violet-light: var(--color-brand-violet-light);
+  --color-brand-teal: var(--color-brand-teal);
+  --color-brand-blue: var(--color-brand-blue);
+  --color-brand-red: var(--color-brand-red);
+  --color-brand-red-text: var(--color-brand-red-text);
+  --color-brand-orange: var(--color-brand-orange);
+  --color-brand-bg: var(--color-brand-bg);
+  --color-brand-muted: var(--color-brand-muted);
+  --color-brand-border: var(--color-brand-border);
+  --color-brand-ink: var(--color-brand-ink);
+
+  /* Shape: sharp corners (4px), not rounded. */
+  --radius-brand: 4px;
+}
+
+body {
+  min-width: 320px;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Subtle shadow. Use it in place of Tailwind's heavier defaults. */
+.shadow-brand {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+button, a, input, select { touch-action: manipulation; }
+button, a { cursor: pointer; }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--color-brand-ink); outline-offset: 3px; }
+
+.brand-slot { display: flex; flex-direction: column; min-width: 165px; }
+.brand-name { font-size: 22px; line-height: 1.4; font-weight: 700; color: var(--color-brand-violet-accent); }
+.workspace-link { font-size: 12px; color: #555; border: 1px solid var(--color-brand-border); border-radius: 4px; padding: 8px 10px; min-height: 44px; background: #fff; }
+.action-button { border: 1px solid var(--color-brand-violet-accent); border-radius: 4px; padding: 10px 16px; min-height: 44px; background: var(--color-brand-violet-accent); color: white; font-weight: 700; transition: scale var(--motion-duration-fast) var(--motion-ease-standard); }
+.action-button:active { scale: 0.98; }
+.secondary-button { border: 1px solid var(--color-brand-border); border-radius: 4px; padding: 10px 16px; min-height: 44px; background: #fff; color: var(--color-brand-ink); font-weight: 700; transition: scale var(--motion-duration-fast) var(--motion-ease-standard); }
+.secondary-button:active { scale: 0.98; }
+.field-select { display: block; margin-top: 4px; min-height: 44px; border: 1px solid var(--color-brand-border); border-radius: 4px; background: #fff; padding: 10px 12px; font-weight: 400; }
+
+/* ---------- Scorecard ---------- */
+.sc-card { background: #fff; border: 1px solid var(--color-brand-border); border-radius: 4px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+.sc-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-brand-muted); }
+.sc-title { font-size: 18px; font-weight: 700; margin: 32px 0 12px; }
+.sc-title.first { margin-top: 0; }
+.sc-sub { margin: -8px 0 12px; font-size: 14px; color: var(--color-brand-muted); }
+
+.sc-gaps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sc-gap { padding: 16px; }
+.sc-gap .value { margin-top: 4px; font-size: 30px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sc-gap .caption { font-size: 13px; color: var(--color-brand-muted); }
+.sc-gap .why { margin-top: 8px; font-size: 14px; }
+.sc-gap .where { margin-top: 4px; font-size: 14px; color: var(--color-brand-muted); }
+
+.sc-two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; margin-top: 32px; align-items: start; }
+.sc-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; font-size: 13px; color: var(--color-brand-muted); }
+.sc-legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.sc-legend .l-you { width: 12px; height: 12px; border-radius: 50%; background: var(--color-brand-violet-accent); }
+.sc-legend .l-avg { width: 2px; height: 10px; background: var(--color-brand-muted); }
+.sc-legend .l-top { width: 3px; height: 16px; background: var(--color-brand-ink); }
+
+.sc-kpis { padding: 0 16px; }
+.sc-kpi { display: grid; grid-template-columns: 150px 76px minmax(120px, 1fr) 124px; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--color-brand-border); }
+.sc-kpi:last-child { border-bottom: 0; }
+.sc-kpi-name { font-weight: 700; font-size: 15px; }
+.sc-kpi-name small { display: block; font-weight: 400; font-size: 13px; color: var(--color-brand-muted); }
+.sc-kpi-you { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.sc-kpi-you small { display: block; font-size: 12px; font-weight: 400; color: var(--color-brand-muted); }
+.sc-track-wrap { min-width: 0; }
+.sc-track { position: relative; height: 20px; }
+.sc-track::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 4px; border-radius: 2px; background: var(--color-brand-border); }
+.sc-track .fill { position: absolute; left: 0; top: 8px; height: 4px; border-radius: 2px; background: var(--color-brand-mint-accent); }
+.sc-track .avg { position: absolute; top: 5px; width: 2px; height: 10px; margin-left: -1px; background: var(--color-brand-muted); }
+.sc-track .top { position: absolute; top: 2px; width: 3px; height: 16px; margin-left: -1px; background: var(--color-brand-ink); }
+.sc-track .you { position: absolute; top: 3px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--color-brand-violet-accent); box-shadow: 0 0 0 2px #fff; }
+.sc-track-scale { display: flex; justify-content: space-between; margin-top: 2px; font-size: 12px; color: var(--color-brand-muted); font-variant-numeric: tabular-nums; }
+.sc-track-empty { font-size: 13px; color: var(--color-brand-muted); }
+.sc-kpi-gap { text-align: right; font-variant-numeric: tabular-nums; }
+.sc-kpi-gap b { display: block; font-size: 16px; }
+.sc-kpi-gap small { display: block; font-size: 12px; color: var(--color-brand-muted); }
+.sc-status { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; }
+.sc-status.below { color: var(--color-brand-red-text); }
+.sc-source { margin-top: 8px; font-size: 12px; color: var(--color-brand-muted); }
+
+.sc-note { padding: 20px; border-top: 3px solid var(--color-brand-violet-accent); }
+.sc-note-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.sc-note-head h3 { font-size: 18px; font-weight: 700; }
+.sc-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--color-brand-violet-light); color: var(--color-brand-ink); font-size: 12px; font-weight: 700; }
+.sc-badge.plain { background: var(--color-brand-border); }
+.sc-note ol { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: n; }
+.sc-note li { position: relative; padding: 0 0 14px 32px; font-size: 15px; }
+.sc-note li::before { counter-increment: n; content: counter(n); position: absolute; left: 0; top: 2px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: var(--color-brand-violet-light); font-size: 12px; font-weight: 700; }
+.sc-note-action { margin-top: 4px; padding: 12px; border-radius: 4px; background: var(--color-brand-mint-light); font-size: 15px; }
+.sc-note-action .sc-eyebrow { color: var(--color-brand-ink); }
+.sc-note-checks { margin-top: 12px; font-size: 13px; color: var(--color-brand-muted); }
+.sc-note-intro { margin-top: 12px; font-size: 15px; color: var(--color-brand-muted); }
+.sc-note-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.sc-skeleton { margin-top: 16px; }
+.sc-skeleton div { height: 14px; margin-bottom: 10px; border-radius: 2px; background: var(--color-brand-border); animation: sc-pulse 1.4s ease-in-out infinite; }
+.sc-skeleton div:nth-child(3n) { width: 70%; margin-bottom: 22px; }
+@keyframes sc-pulse { 50% { opacity: 0.5; } }
+
+.sc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sc-table th, .sc-table td { padding: 12px; text-align: right; border-bottom: 1px solid var(--color-brand-border); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sc-table th:first-child, .sc-table td:first-child { text-align: left; }
+.sc-table thead th { background: var(--color-brand-mint-light); font-weight: 700; }
+.sc-table tbody tr:last-child td { border-bottom: 0; }
+.sc-table tfoot td { background: var(--background); color: var(--color-brand-muted); border-bottom: 0; border-top: 1px solid var(--color-brand-border); }
+.sc-table td.low { color: var(--color-brand-red-text); font-weight: 700; }
+.sc-table td small { display: block; font-size: 11px; font-weight: 700; }
+.sc-loc-cards { display: none; }
+.sc-empty { padding: 32px; text-align: center; }
+.sc-empty p { margin: 8px auto 16px; max-width: 46ch; color: var(--color-brand-muted); }
+
+.sc-map { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sc-map th, .sc-map td { padding: 8px 12px 8px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-brand-border); }
+.sc-map code { font-family: ui-monospace, monospace; font-size: 13px; }
+
+@media (max-width: 1023px) {
+  .sc-two { grid-template-columns: 1fr; }
+  .sc-note-col { order: -1; }
+}
+@media (max-width: 860px) {
+  .sc-table-wrap.swap { display: none; }
+  .sc-loc-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .sc-loc-card { padding: 16px; }
+  .sc-loc-card h3 { font-size: 16px; font-weight: 700; }
+  .sc-loc-card dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 8px 0 0; font-size: 14px; }
+  .sc-loc-card dt { color: var(--color-brand-muted); }
+  .sc-loc-card dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .sc-loc-card dd.low { color: var(--color-brand-red-text); }
+  .sc-loc-card dd small { display: block; font-weight: 700; font-size: 11px; }
+}
+@media (max-width: 640px) {
+  nav { width: 100%; }
+  .sc-filters { width: 100%; }
+  .sc-filters label { flex: 1; }
+  .sc-filters select { width: 100%; }
+  .sc-gaps { grid-template-columns: 1fr; gap: 12px; }
+  .sc-gap .value { font-size: 26px; }
+  .sc-kpi { grid-template-columns: 1fr auto; gap: 8px 16px; }
+  .sc-kpi .sc-track-wrap { grid-column: 1 / -1; order: 3; }
+  .sc-kpi .sc-kpi-gap { grid-column: 1 / -1; order: 4; text-align: left; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+  .sc-kpi .sc-kpi-gap b { display: inline; }
+  .sc-kpi .sc-kpi-gap small { display: inline; }
+  .sc-kpi .sc-status { margin-top: 0; }
+  .sc-kpi-you { text-align: right; }
+  .sc-note-buttons > button { flex: 1 1 auto; }
+  .sc-table-wrap { overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-skeleton div { animation: none; }
+  .action-button, .secondary-button { transition: none; }
+}
